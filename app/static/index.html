@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBI Regulatory Q&amp;A</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#5d6670; --line:#e3e6ea; --bg:#f7f8fa; --accent:#0b5cad; --ok:#1d7a46; --warn:#9a5b00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:820px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; font-size:15px; }
+  form { display:flex; gap:8px; }
+  textarea { flex:1; resize:vertical; min-height:56px; padding:12px; font:inherit; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  button { padding:0 20px; font:inherit; font-weight:600; color:#fff; background:var(--accent); border:0; border-radius:8px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .examples { margin:10px 0 28px; display:flex; flex-wrap:wrap; gap:6px; }
+  .examples button { background:#fff; color:var(--accent); border:1px solid var(--line); font-weight:500; font-size:13px; padding:6px 10px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:4px; margin-bottom:10px; }
+  .tag.ok { background:#e5f4ec; color:var(--ok); } .tag.no { background:#fdf1e1; color:var(--warn); }
+  .answer { font-size:17px; white-space:pre-wrap; }
+  .cite { border-left:3px solid var(--accent); padding:6px 0 6px 12px; margin:12px 0; font-size:14px; }
+  .cite .q { font-style:italic; color:var(--ink); }
+  .cite .src { color:var(--muted); margin-top:4px; }
+  .cite a { color:var(--accent); }
+  details { font-size:14px; color:var(--muted); }
+  summary { cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; font-size:13px; }
+  td, th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .meta { font-size:13px; color:var(--muted); margin-top:12px; }
+  .err { color:#a3261b; }
+  footer { margin-top:40px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>RBI Regulatory Q&amp;A</h1>
+  <p class="sub">Answers from the Reserve Bank of India's Master Directions, with the exact paragraph it comes from. If the documents don't answer your question, it says so instead of guessing.</p>
+
+  <form id="f">
+    <textarea id="q" placeholder="e.g. Within how many days must a commercial bank's Internal Ombudsman decide a complaint?" required minlength="5" maxlength="500"></textarea>
+    <button id="go" type="submit">Ask</button>
+  </form>
+  <div class="examples" id="ex"></div>
+
+  <div id="out"></div>
+
+  <footer>
+    Source: RBI Master Directions (rbi.org.in), retrieved December 2026. Not legal advice; always check the linked original.
+    · <a href="/api/metrics">usage metrics</a> · <a href="/health">health</a>
+  </footer>
+</main>
+<script>
+const EXAMPLES = [
+  "After how many days overdue must an urban co-operative bank treat a non-agricultural gold loan as an NPA?",
+  "Does a bank need RBI authorisation to act as a payment aggregator?",
+  "How often must a commercial bank review its country exposure limits?",
+  "What are the income tax slabs under the new regime?"
+];
+const ex = document.getElementById("ex");
+EXAMPLES.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+  b.onclick = () => { document.getElementById("q").value = t; ask(); }; ex.appendChild(b); });
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function ask() {
+  const q = document.getElementById("q").value.trim();
+  if (q.length < 5) return;
+  const out = document.getElementById("out"), go = document.getElementById("go");
+  go.disabled = true; out.innerHTML = '<div class="card">Searching 368 Master Directions…</div>';
+  try {
+    const r = await fetch("/api/ask", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({question:q})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || "Request failed");
+    out.innerHTML = render(d);
+  } catch (e) {
+    out.innerHTML = `<div class="card err">${esc(e.message)}</div>`;
+  } finally { go.disabled = false; }
+}
+document.getElementById("f").onsubmit = e => { e.preventDefault(); ask(); };
+
+function render(d) {
+  let h = '<div class="card">';
+  if (d.decision === "answer") {
+    h += '<span class="tag ok">Answer</span><div class="answer">' + esc(d.answer) + '</div>';
+    d.citations.forEach(c => {
+      h += `<div class="cite"><div class="q">[${c.passage}] “${esc(c.quote)}”</div>
+            <div class="src">${esc(c.title)} · ${esc(c.section)}${c.ref_no ? " · " + esc(c.ref_no) : ""}${c.date ? " · " + esc(c.date) : ""}
+            ${c.url ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">open on rbi.org.in</a>` : ""}</div></div>`;
+    });
+  } else {
+    h += '<span class="tag no">No answer</span><div class="answer">I couldn\'t find this in the RBI Master Directions I cover, so I won\'t guess.</div>';
+    h += `<div class="meta">Reason: ${esc(d.reason)}</div>`;
+  }
+  h += `<div class="meta">${d.cached ? "cached · " : ""}${d.latency.total_s}s · ${esc(d.model)} · ${d.tokens.prompt + d.tokens.completion} tokens</div>`;
+  h += '<details><summary>Passages searched</summary><table><tr><th>#</th><th>Direction</th><th>Section</th><th>keyword rank</th><th>meaning rank</th></tr>';
+  d.retrieved.forEach(p => { h += `<tr><td>${p.rank}</td><td>${esc(p.title)}</td><td>${esc(p.section)}</td><td>${p.bm25_rank ?? "–"}</td><td>${p.dense_rank ?? "–"}</td></tr>`; });
+  h += '</table></details></div>';
+  return h;
+}
+</script>
+</body>
+</html>

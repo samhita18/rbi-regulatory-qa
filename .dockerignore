@@ -1,0 +1,6 @@
+.env
+.git
+data/raw
+data/processed
+data/index
+__pycache__

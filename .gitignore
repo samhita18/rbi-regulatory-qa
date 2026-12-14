@@ -1,0 +1,11 @@
+.env
+data/raw/
+data/processed/
+data/index/
+data/*.log
+data/query_log.sqlite
+eval/runs/*.log
+eval/*.log
+__pycache__/
+.pytest_cache/
+.venv/

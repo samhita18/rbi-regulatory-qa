@@ -1,0 +1,52 @@
+# Questions the corpus (RBI Master Directions) does not answer. The system should abstain on all of them.
+# Out of scope: other regulators, tax, foreign law, general finance, non-finance.
+What is the minimum public shareholding required for a company listed on a stock exchange under SEBI rules?
+What are the current GST rates on restaurant services?
+What are the income tax slabs under the new tax regime for individuals?
+How many days does SEBI allow for a rights issue to remain open?
+What is the US Federal Reserve's supplementary leverage ratio requirement for large banks?
+What is the maximum insured deposit amount under the FDIC in the United States?
+What is the Basel Committee's deadline for implementing the final Basel III reforms in the European Union?
+What is the IRDAI solvency margin requirement for life insurance companies?
+What penalties does the Companies Act, 2013 prescribe for failing to hold an annual general meeting?
+What is the lock-in period for promoter shares after an IPO under SEBI ICDR Regulations?
+How should a mutual fund classify a large-cap scheme under SEBI categorisation rules?
+What is the PFRDA rule on partial withdrawal from the National Pension System?
+What documents does the Income Tax Department require to obtain a PAN card?
+What is the stamp duty on a property sale deed in Maharashtra?
+What is the current EPF interest rate declared by EPFO?
+What is the leave entitlement of employees under the Factories Act?
+What are the margin requirements for equity derivatives set by NSE Clearing?
+How does the Insolvency and Bankruptcy Board register an insolvency professional?
+What is the maximum term of a director on the board of a listed company under SEBI LODR?
+What is the corporate tax rate for new manufacturing companies in India?
+What is the European Central Bank's deposit facility rate?
+What is the Bank of England's rule on ring-fencing for retail banks?
+What are the FATF's 40 recommendations on beneficial ownership of legal persons?
+What is the minimum net worth for a stock broker registered with SEBI?
+What is the cooling-off period for health insurance policies under IRDAI rules?
+How is long-term capital gains tax calculated on listed equity shares?
+What are the rules for crowdfunding portals under the US JOBS Act?
+What is the TDS rate on fixed deposit interest for senior citizens?
+What is the process to file a consumer complaint with the National Consumer Disputes Redressal Commission?
+What is the minimum wage for unskilled workers in Delhi?
+What are SEBI's rules for social media influencers who give stock tips?
+How many independent directors must an insurance company have under IRDAI corporate governance guidelines?
+What is the Hong Kong Monetary Authority's stablecoin licensing regime?
+What is the capital gains exemption available under Section 54 of the Income Tax Act?
+What is the maximum brokerage a mutual fund distributor can charge under AMFI rules?
+What is the Singapore MAS requirement for technology risk management in banks?
+What is the recommended daily calorie intake for an adult?
+Who won the Cricket World Cup in 2023?
+How do I reset my UPI PIN on Google Pay?
+What is the best savings account interest rate available today?
+Which bank should I choose for a home loan?
+What will the repo rate be after the next monetary policy meeting?
+What is the exchange rate of the US dollar to the Indian rupee today?
+Is it a good time to invest in gold?
+What is the process for getting a passport in India?
+What is the cut-off score for the RBI Grade B exam?
+How much salary does an RBI Assistant earn?
+What are the SEBI rules on algorithmic trading by retail investors?
+What is the GST registration threshold for service providers?
+What are the rules of the Securities Contracts (Regulation) Act on spot delivery contracts?
