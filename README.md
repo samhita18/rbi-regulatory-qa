@@ -3,8 +3,7 @@
 Ask a question about the Reserve Bank of India's Master Directions and get an answer that quotes the exact
 paragraph it comes from. If the directions don't answer the question, the system says so instead of guessing.
 
-> **Status: work in progress.** The pipeline runs end to end; the full evaluation is still running
-> (free-tier LLM limits) and final numbers will be added here.
+> **Status: work in progress.** 
 
 ## How it works
 1. **Ingest:** `scripts/fetch_rbi.py` downloads the 368 Master Directions from rbi.org.in;
