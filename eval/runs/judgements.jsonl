@@ -1,0 +1,80 @@
+{"qid": "a000", "grade": "correct", "why": "Both answers state the minimum review frequency is at least once a year.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a001", "grade": "correct", "why": "Both answers state that the account is treated as an NPA when instalments are overdue for more than 90 days.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a002", "grade": "correct", "why": "It matches the reference answer exactly.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a003", "grade": "correct", "why": "The system answer includes all key facts from the reference and adds accurate additional details without contradiction.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a006", "grade": "correct", "why": "It states the same 100% loan\u2011to\u2011value limit as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a007", "grade": "correct", "why": "It states the same half\u2011yearly requirement as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a008", "grade": "correct", "why": "The system answer states the same maximum extension period of five years as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a009", "grade": "correct", "why": "The system answer accurately states the definition of implicit support as protection arising when a bank provides support beyond its contractual obligation, matching the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a010", "grade": "correct", "why": "The system answer accurately states all key requirements: fraud investigation, RBI reporting before sale, and ongoing reporting after sale to an ARC.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a011", "grade": "correct", "why": "It states the required whitelisting measure exactly as in the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a013", "grade": "correct", "why": "It states the same requirement as the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a016", "grade": "incorrect", "why": "The system answer contradicts the reference by stating only companies can operate, whereas the reference requires a non\u2011banking institution to obtain a Certificate of Registration.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a021", "grade": "correct", "why": "The system answer fully matches the reference answer\u2019s key facts.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a023", "grade": "correct", "why": "It lists all four items exactly as in the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a024", "grade": "incorrect", "why": "It adds a 9:00\u20117:00\u202fPM window that the reference does not mention, contradicting the stated timings.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a026", "grade": "correct", "why": "The system answer correctly identifies the Agent Institution as the entity certified by NBBL responsible for the customer interface for bill payments.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a027", "grade": "correct", "why": "It states the same minimum amount of \u20b950,000 as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a029", "grade": "correct", "why": "The system answer restates the reference\u2019s key facts accurately.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a032", "grade": "correct", "why": "The system answer includes all key elements from the reference answer without contradiction.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a037", "grade": "correct", "why": "The system answer accurately states that ICCW transactions have no charges except interchange and customer charges, and that the ATM interchange fee is set by the ATM network.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a040", "grade": "correct", "why": "The system answer includes all key facts from the reference and adds permissible extra details.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a042", "grade": "correct", "why": "It states the same validation requirement as the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a043", "grade": "correct", "why": "It states the same \u20b9225 incentive for 3 bags, matching the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a047", "grade": "correct", "why": "The system answer lists all required direct investments exactly as in the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a048", "grade": "correct", "why": "It states the same maximum amount of Rs.\u202f50,000 per individual remittance.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a049", "grade": "correct", "why": "It states the same weighted average rule for the three maturity buckets as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a050", "grade": "correct", "why": "The system answer fully matches the reference definition without contradiction.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a051", "grade": "correct", "why": "It states the same key facts as the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a052", "grade": "correct", "why": "It states the same two\u2011year and five\u2011year periods and the earlier\u2011of rule.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a053", "grade": "correct", "why": "The system answer states the same disclosure location as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a059", "grade": "correct", "why": "The system answer includes all key conditions from the reference: consent/connivance, awareness, and failure to record objections in minutes.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a060", "grade": "correct", "why": "The system answer repeats the exact address given in the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a061", "grade": "correct", "why": "The system answer includes all required details and matches the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a065", "grade": "correct", "why": "The system answer includes all key elements required by the reference: insurance availability, insurer details, insurer contact info, and group\u2011policy issuer contact details.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a070", "grade": "correct", "why": "The system answer fully matches the reference answer\u2019s key condition.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a071", "grade": "correct", "why": "It matches the reference answer exactly.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a072", "grade": "correct", "why": "Matches all key points of the reference answer", "judge": "openai/gpt-oss-20b"}
+{"qid": "a077", "grade": "correct", "why": "It states the same requirement and refund limitation as the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a080", "grade": "correct", "why": "The system answer lists all the same environmental and service availability parameters as the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a083", "grade": "correct", "why": "The system answer matches the reference answer exactly, stating the 10% cap.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a086", "grade": "correct", "why": "Matches the reference answer exactly.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a087", "grade": "correct", "why": "The system answer states the same 40 percent figure as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a090", "grade": "correct", "why": "The system answer matches the reference definition exactly.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a097", "grade": "correct", "why": "Both answers state the minimum period is at least 21 days.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a098", "grade": "correct", "why": "The system answer states the same 3.0% CRR requirement effective from the specified fortnight, matching the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a107", "grade": "correct", "why": "Both state that returns via email or hard copy are not accepted and not deemed submitted when the online portal is available.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a110", "grade": "correct", "why": "It states the same key fact that the Board must review the top\u2011management report on BCP adequacy.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a112", "grade": "correct", "why": "It states the same disclosure requirements in the sanction letter, loan agreement, and KFS without contradiction.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a113", "grade": "correct", "why": "The system answer includes all the key monitoring activities listed in the reference answer without contradiction.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a114", "grade": "correct", "why": "It states the same sections (45W read with 45U) as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a115", "grade": "correct", "why": "It lists the same chapters II, III, and IV as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a117", "grade": "correct", "why": "It states the required AFA validation before registration, matching the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a118", "grade": "correct", "why": "Both answers state that the bank itself is responsible for submitting CTRs and STRs.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a119", "grade": "correct", "why": "It states the same minimum population of one lakh as per the latest census.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a121", "grade": "correct", "why": "It states the same deadline as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a127", "grade": "correct", "why": "It lists all three excluded entities exactly as in the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a130", "grade": "incorrect", "why": "The system answer omits sections 12 and 12B, which are part of the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a132", "grade": "correct", "why": "It states the same required frequency of at least quarterly reviews.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a135", "grade": "correct", "why": "Both answers state that a bank cannot finance green activities first and then raise green deposits for the same purpose.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a136", "grade": "correct", "why": "The system answer states the exact coupon rate 7.71% as in the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a137", "grade": "partial", "why": "The system answer incorrectly includes 'outstanding deposits under RIDF/eligible funds plus PSLCs' in the calculation, which is not part of the reference formula (III + IV - VI - IX + XI).", "judge": "qwen/qwen3.8-27b"}
+{"qid": "a141", "grade": "correct", "why": "The system answer lists all four components exactly as in the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a142", "grade": "incorrect", "why": "The system answer refers to the issuer\u2019s senior officer, not the recovery agent\u2019s name and contact details as required.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a143", "grade": "correct", "why": "The system answer states the same minimum percentage of 80% as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a145", "grade": "correct", "why": "The system answer matches the reference facts exactly.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a146", "grade": "correct", "why": "It states the same thirty\u2011day deadline as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a147", "grade": "correct", "why": "It includes all required elements exactly as the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a150", "grade": "correct", "why": "It states the same minimum of three intimations and that one must be by letter.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a153", "grade": "correct", "why": "The system answer states the same threshold of \u20b910 lakh crore as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a157", "grade": "correct", "why": "The system answer accurately states the required certificate and its contents, matching the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a159", "grade": "correct", "why": "It states the same definition as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a161", "grade": "correct", "why": "It states the same \u20b93 crore minimum turnover requirement as the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a162", "grade": "correct", "why": "It lists the required components (cost of funds, risk premium, margin) as the reference does.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a165", "grade": "correct", "why": "It states the authorization is non\u2011transferable, matching the reference.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a166", "grade": "correct", "why": "The system answer accurately lists all supervisory measures mentioned in the reference answer without contradiction.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a168", "grade": "correct", "why": "Both answers state that a bank cannot use multiple different external benchmarks within the same loan category.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a025", "grade": "correct", "why": "The system answer matches the reference answer exactly, stating 25% total provision for unsecured substandard exposures and 20% for infrastructure loan accounts.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a034", "grade": "correct", "why": "It states the same key facts as the reference answer.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a036", "grade": "correct", "why": "It states the same threshold of less than \u20b91,000 crore without contradiction.", "judge": "openai/gpt-oss-20b"}
+{"qid": "a039", "grade": "correct", "why": "The system answer states the same three\u2011month requirement as the reference.", "judge": "openai/gpt-oss-20b"}

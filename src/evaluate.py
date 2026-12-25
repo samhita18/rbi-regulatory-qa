@@ -215,4 +215,6 @@ def score():
 
 
 if __name__ == "__main__":
-    {"split": split, "retrieval": retrieval, "answers": answers, "judge": judge, "score": score}[sys.argv[1]]()
+    stages = {"split": split, "retrieval": retrieval, "answers": answers, "judge": judge, "score": score}
+    for name in sys.argv[1:] or ["score"]:
+        stages[name]()

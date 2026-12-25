@@ -6,6 +6,8 @@
   GET  /health      readiness
 """
 import json
+import logging
+import os
 import sqlite3
 import sys
 import threading
@@ -23,7 +25,8 @@ from answer import answer, load_gate  # noqa: E402
 from llm import LLMError  # noqa: E402
 from retrieve import Retriever  # noqa: E402
 
-DB = ROOT / "data" / "query_log.sqlite"
+DB = Path(os.environ.get("LOG_DB", ROOT / "data" / "query_log.sqlite"))
+log = logging.getLogger("rbi-qa")
 RATE_PER_MIN = 6           # per client IP: protects the free LLM quota
 CACHE_SIZE = 256
 
@@ -46,7 +49,10 @@ def db():
 def load():
     state["retriever"] = Retriever()
     state["gate"] = load_gate()
-    db().close()
+    try:
+        db().close()
+    except sqlite3.Error as e:
+        log.warning("query log unavailable (%s); answering still works", e)
 
 
 class Ask(BaseModel):
@@ -81,18 +87,24 @@ def ask(body: Ask, request: Request):
         cache[key] = res
         if len(cache) > CACHE_SIZE:
             cache.popitem(last=False)
-    with db() as con:
-        con.execute("INSERT INTO queries VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                    (time.time(), q, res["decision"], res["reason"], res["model"],
-                     0.0 if cached else res["latency"]["total_s"], res["tokens"]["prompt"],
-                     res["tokens"]["completion"], len(res["citations"]), res["signals"]["dense_top"], int(cached)))
+    try:                      # logging must never break answering
+        with db() as con:
+            con.execute("INSERT INTO queries VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                        (time.time(), q, res["decision"], res["reason"], res["model"],
+                         0.0 if cached else res["latency"]["total_s"], res["tokens"]["prompt"],
+                         res["tokens"]["completion"], len(res["citations"]), res["signals"]["dense_top"], int(cached)))
+    except sqlite3.Error as e:
+        log.warning("could not log query: %s", e)
     return {**res, "cached": cached}
 
 
 @app.get("/api/metrics")
 def metrics():
-    with db() as con:
-        rows = con.execute("SELECT decision, latency_s, prompt_tokens, completion_tokens, cached, reason FROM queries").fetchall()
+    try:
+        with db() as con:
+            rows = con.execute("SELECT decision, latency_s, prompt_tokens, completion_tokens, cached, reason FROM queries").fetchall()
+    except sqlite3.Error:
+        return {"queries": 0, "note": "query log unavailable"}
     if not rows:
         return {"queries": 0}
     live = [r for r in rows if not r[4]]
