@@ -1,8 +1,13 @@
 # RBI Regulatory Q&A
 
+[![CI](https://github.com/samhita18/rbi-regulatory-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/samhita18/rbi-regulatory-qa/actions/workflows/ci.yml)
+
 Ask a question about the Reserve Bank of India's Master Directions and get an answer that quotes the exact
 paragraph it comes from. If the directions don't answer the question, the system says so instead of guessing.
 
+![An answered question with its quote, and a question it refuses](docs/screenshot.png)
+
+*Two real answers from the saved evaluation run, shown in the app.*
 
 ## How it works
 1. **Ingest:** `scripts/fetch_rbi.py` downloads the 368 Master Directions from rbi.org.in;
@@ -11,7 +16,7 @@ paragraph it comes from. If the directions don't answer the question, the system
 3. **Answer:** an LLM (Groq, `gpt-oss-120b`) answers only from the retrieved passages and must quote each one it cites.
 4. **Verify and abstain:** every quote is checked against the source text (fuzzy matching is allowed for wording,
    never for numbers). With no verified citation, or a question outside the corpus, it abstains.
-5. **Serve:** FastAPI + a small web UI, query logging and a metrics endpoint, Docker.
+5. **Serve:** FastAPI + a React front end, query logging and a metrics endpoint, Docker.
 
 ## Results
 Evaluation set: 169 answerable questions generated from passages and reviewed by hand (28 dropped), plus
@@ -37,6 +42,10 @@ Evaluation set: 169 answerable questions generated from passages and reviewed by
 | Embeddings | 65.7% | 87.6% | 89.9% |
 | **Hybrid** | **75.1%** | **91.1%** | **95.3%** |
 
+**Where the 14 seconds go.** The system itself needs about 1 second: 0.12 s to search and 0.88 s for the model
+(medians over all 219 questions). The rest, about 13 s, is mostly waiting for Groq's free-tier rate limit between
+questions, plus occasional failed calls. A paid key would remove that wait; I have not measured it.
+
 **What I learned**
 - An extra retrieval-confidence gate (threshold tuned on dev) did not help on test: coverage fell to 90.6% with
   no gain in accuracy (93.5%), so the shipped system relies on the LLM's answerability check plus quote verification.
@@ -54,11 +63,16 @@ pip install -r requirements.txt
 cp .env.example .env            # add your Groq API key
 python scripts/fetch_rbi.py     # ~10 min, polite rate
 python src/ingest.py && python src/index.py
-uvicorn app.main:app --port 7860
+uvicorn app.main:app --port 7860      # http://localhost:7860
 
 # reproduce the evaluation (cached, resumable)
 python src/evaluate.py split retrieval answers judge score
 ```
+
+The React source is in `web/`, and its build is already in `app/static`, so Node is only needed to change it:
+`cd web && npm install && npm run build`.
+
+Tests: `python -m pytest -q`. They use a tiny made-up set of directions and a fake model, so they need no download or key.
 
 ## Data
 The RBI documents are not included in this repository. They are downloaded from rbi.org.in by the script above.

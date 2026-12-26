@@ -42,7 +42,7 @@ class Retriever:
         if mode in ("dense", "hybrid") and self.emb is not None:
             lists.append(("dense", self.dense_scores(q)))
         for name, s in lists:
-            top = np.argpartition(-s, pool)[:pool]
+            top = np.argpartition(-s, pool)[:pool] if len(s) > pool else np.arange(len(s))
             top = top[np.argsort(-s[top])]
             for rank, i in enumerate(top):
                 d = res.setdefault(int(i), {"rrf": 0.0})

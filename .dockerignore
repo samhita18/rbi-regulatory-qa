@@ -4,3 +4,4 @@ data/raw
 data/processed
 data/index
 __pycache__
+web/node_modules

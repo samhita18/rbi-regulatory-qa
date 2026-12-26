@@ -3,6 +3,7 @@
   GET  /            web UI
   POST /api/ask     {"question": "..."} -> answer, citations, decision, signals, latency
   GET  /api/metrics live usage stats (from the local SQLite query log)
+  GET  /api/evaluation the saved test results
   GET  /health      readiness
 """
 import json
@@ -17,11 +18,12 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from answer import answer, load_gate  # noqa: E402
+from answer import answer  # noqa: E402
 from llm import LLMError  # noqa: E402
 from retrieve import Retriever  # noqa: E402
 
@@ -31,7 +33,8 @@ RATE_PER_MIN = 6           # per client IP: protects the free LLM quota
 CACHE_SIZE = 256
 
 app = FastAPI(title="RBI Regulatory Q&A", version="1.0")
-state = {"retriever": None, "gate": None}
+# No retrieval-score threshold: the one tuned on dev did not help on the test questions (see README).
+state = {"retriever": None, "gate": {"dense_min": 0.0}}
 cache: "OrderedDict[str, dict]" = OrderedDict()
 hits_by_ip = defaultdict(list)
 lock = threading.Lock()
@@ -48,7 +51,6 @@ def db():
 @app.on_event("startup")
 def load():
     state["retriever"] = Retriever()
-    state["gate"] = load_gate()
     try:
         db().close()
     except sqlite3.Error as e:
@@ -121,6 +123,13 @@ def metrics():
             "tokens_total": sum(r[2] + r[3] for r in live)}
 
 
+@app.get("/api/evaluation")
+def evaluation():
+    folder = ROOT / "eval" / "results"
+    read = lambda name: json.loads((folder / name).read_text(encoding="utf-8"))  # noqa: E731
+    return {"end_to_end": read("end_to_end.json")["test_without_retrieval_gate"], "retrieval": read("retrieval.json")}
+
+
 @app.get("/health")
 def health():
     r = state["retriever"]
@@ -131,3 +140,6 @@ def health():
 @app.get("/")
 def home():
     return FileResponse(ROOT / "app" / "static" / "index.html")
+
+
+app.mount("/assets", StaticFiles(directory=ROOT / "app" / "static" / "assets"), name="assets")
