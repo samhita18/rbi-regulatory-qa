@@ -5,9 +5,10 @@
 Ask a question about the Reserve Bank of India's Master Directions and get an answer that quotes the exact
 paragraph it comes from. If the directions don't answer the question, the system says so instead of guessing.
 
-![An answered question with its quote, and a question it refuses](docs/screenshot.png)
+![Demo: an answer with its quote, the passages searched, a refused question and the test results](docs/demo.webp)
 
-*Two real answers from the saved evaluation run, shown in the app.*
+*Recorded on a laptop and trimmed ([video](docs/demo.mp4)). The first answer had already been asked once, so it comes from
+the app's saved answers; the refusal is live.*
 
 ## How it works
 1. **Ingest:** `scripts/fetch_rbi.py` downloads the 368 Master Directions from rbi.org.in;
